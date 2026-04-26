@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPT動画修復ツール</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 PPT動画修復ツール</h1>
+  <p class="lead">
+    PowerPointで再生途中に止まる動画を、診断 → H.264 + AAC + faststart に変換します。<br>
+    <strong>動画ファイルはこのブラウザだけで処理</strong>され、サーバーにアップロードされません。
+  </p>
+</header>
+
+<main>
+  <section id="dropSection">
+    <div id="dropzone">
+      <p class="dz-main">ここに動画ファイルをドラッグ&amp;ドロップ</p>
+      <p class="dz-sub">または</p>
+      <label class="filebtn">
+        ファイルを選択
+        <input type="file" id="filepicker" accept="video/*" hidden>
+      </label>
+      <p class="dz-note">推奨: 500MB以下 (ブラウザのメモリ制限)</p>
+    </div>
+  </section>
+
+  <section id="loadingSection" class="hidden">
+    <p id="loadingText">準備中...</p>
+  </section>
+
+  <section id="diagSection" class="hidden">
+    <h2>診断結果</h2>
+    <p class="filename" id="filename"></p>
+    <table id="diagtable"></table>
+  </section>
+
+  <section id="settingsSection" class="hidden">
+    <h2>変換設定</h2>
+    <fieldset>
+      <legend>品質</legend>
+      <label class="optionrow">
+        <input type="radio" name="quality" value="high">
+        <span><strong>高画質</strong> — 元解像度, CRF 23, preset medium <em>(配布・アーカイブ)</em></span>
+      </label>
+      <label class="optionrow">
+        <input type="radio" name="quality" value="ppt" checked>
+        <span><strong>PPT推奨 ★</strong> — 最大1920×1080, CRF 26, preset slow <em>(画面投影)</em></span>
+      </label>
+      <label class="optionrow">
+        <input type="radio" name="quality" value="light">
+        <span><strong>軽量</strong> — 最大1280×720, CRF 28, preset slow <em>(メール添付)</em></span>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>再生速度 (1.0〜6.0倍, 小数点1桁)</legend>
+      <input type="number" id="speed" min="1.0" max="6.0" step="0.1" value="1.0"> 倍
+      <span class="hint">音程は維持されます</span>
+    </fieldset>
+
+    <button id="convertBtn" type="button">変換開始</button>
+    <button id="resetBtn" type="button" class="secondary">別の動画を選ぶ</button>
+  </section>
+
+  <section id="progressSection" class="hidden">
+    <h2>変換中...</h2>
+    <progress id="progressbar" max="100" value="0"></progress>
+    <p id="progresstext">0%</p>
+  </section>
+
+  <section id="resultSection" class="hidden">
+    <h2>✅ 変換完了</h2>
+    <p id="sizeinfo"></p>
+    <a id="download" download class="downloadbtn">ダウンロード</a>
+    <button id="resetBtn2" type="button" class="secondary">別の動画を変換</button>
+  </section>
+
+  <section id="errorSection" class="hidden">
+    <h2>⚠ エラー</h2>
+    <p id="errortext"></p>
+    <button id="resetBtn3" type="button" class="secondary">最初に戻る</button>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Powered by <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener">ffmpeg.wasm</a> |
+    <a href="https://github.com/tlab-utokyo/ppt-video-fix" target="_blank" rel="noopener">Source on GitHub</a>
+  </p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
